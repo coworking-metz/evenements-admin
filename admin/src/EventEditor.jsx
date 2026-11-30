@@ -122,13 +122,15 @@ export default function EventEditor({ uid, occurrence: initialOccurrence = null,
 
   return (
     <form className="editor" onSubmit={onSubmit}>
-      <div className="toolbar">
+      <div className="toolbar editor-head">
         <a href={sessionStorage.getItem('events-admin-back') || '#/'} className="btn">← Évènements</a>
         <h1>{uid ? 'Modifier l’évènement' : 'Nouvel évènement'}</h1>
         <span className="grow" />
-        {info?.nextcloudCalendarUrl && <a className="btn" href={`${info.nextcloudCalendarUrl}/dayGridMonth/${draft.start.slice(0, 10)}`} target="_blank" rel="noopener noreferrer">Voir dans Nextcloud ↗</a>}
-        {uid && <button type="button" className="btn danger" onClick={() => (isSeries ? setDialog('delete') : window.confirm(`Supprimer « ${draft.title} » ?`) && remove('all'))}>Supprimer</button>}
-        <button type="submit" className="btn primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+        <div className="actions-bar">
+          {info?.nextcloudCalendarUrl && <a className="btn secondary-action" href={`${info.nextcloudCalendarUrl}/dayGridMonth/${draft.start.slice(0, 10)}`} target="_blank" rel="noopener noreferrer">Voir dans Nextcloud ↗</a>}
+          {uid && <button type="button" className="btn danger" onClick={() => (isSeries ? setDialog('delete') : window.confirm(`Supprimer « ${draft.title} » ?`) && remove('all'))}>Supprimer</button>}
+          <button type="submit" className="btn primary" disabled={busy}>{busy ? 'Enregistrement…' : 'Enregistrer'}</button>
+        </div>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
 

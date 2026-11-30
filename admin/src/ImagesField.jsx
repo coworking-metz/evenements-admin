@@ -34,7 +34,7 @@ export default function ImagesField({ images, onChange }) {
           </li>
         ))}
         {Array.from({ length: busy }, (_, i) => <li key={`busy-${i}`} className="busy">Envoi…</li>)}
-        <li><button type="button" className="add-tile" onClick={() => input.current.click()}>+ Ajouter<br /><small>ou glisser ici</small></button></li>
+        <li><button type="button" className="add-tile" onClick={() => input.current.click()}>+ Ajouter<br /><small className="drag-hint">ou glisser ici</small></button></li>
       </ul>
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => { upload(e.target.files); e.target.value = '' }} />
       <form className="inline" onSubmit={(e) => { e.preventDefault(); if (url.trim()) { onChange([...images, url.trim()]); setUrl('') } }}>

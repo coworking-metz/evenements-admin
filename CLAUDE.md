@@ -22,6 +22,9 @@ Ports : API `EVENTS_PORT` (3100), interface de dev **32120** (c'est le port déj
 Reprise du Manager (`../tickets-manager-web`) : barre jaune Poulailler (`#F9B000` = `miramonYellow` de `colors.ts` du Manager ; `#78350f` en sombre) avec la poule (`Logo.jsx`, générée depuis `LogoMono.vue`), actions en indigo, fond `slate-50` / `stone-900`, police Inter (`typeface-inter`), favicons copiés du Manager, écran de connexion en deux volets (typo « le poulailler » sur fond jaune).
 Tout passe par des variables CSS dans `styles.css` (thème sombre via `prefers-color-scheme`) : ne pas coder de couleur en dur.
 
+## Responsive (iOS / Android)
+Mobile-first vérifié en émulation (iPhone 390, Pixel 412, 320 px, tablette) : aucun débordement horizontal, cibles tactiles ≥ 44 px (`pointer: coarse`), champs à 16 px (sinon iOS zoome), zones sûres (`env(safe-area-inset-*)`, `viewport-fit=cover`). En dessous de 700 px la vue calendrier devient une grille de vignettes + agenda du jour (`CalendarView`, `useNarrow`), l'éditeur a une barre d'actions fixe en bas (`.actions-bar`) et les fenêtres montent du bas. Les survols (bouton « + » d'un jour) sont toujours visibles au tactile. Les vignettes du calendrier demandent 96 px aux aperçus Nextcloud (`thumbUrl`).
+
 ## Règles de conception
 - **Source de vérité = Nextcloud**, pas de base locale. Chaque évènement est une ressource CalDAV (un VCALENDAR : maître + exceptions `RECURRENCE-ID`).
 - **On modifie les VEVENT existants** (ical.js) au lieu de les régénérer : on garde `RELATED-TO`, `TRANSP`, `X-…` et tout ce que l'appli Agenda de Nextcloud y a mis.

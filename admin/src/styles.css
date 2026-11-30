@@ -28,7 +28,9 @@
   }
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+img { max-width: 100%; }
 h1 { font-size: 1.5rem; line-height: 2rem; font-weight: 700; margin: 0; letter-spacing: -.01em; } h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
 a { color: inherit; }
 .muted { color: var(--muted); } small.muted { display: block; margin-top: .25rem; }
@@ -36,11 +38,11 @@ a { color: inherit; }
 .grow { flex: 1; }
 
 /* En-tête */
-.topbar { display: flex; gap: 1rem; align-items: center; padding: .5rem 1.2rem; background: var(--header); color: var(--header-ink); }
+.topbar { display: flex; gap: 1rem; align-items: center; padding: calc(.5rem + env(safe-area-inset-top)) max(1.2rem, env(safe-area-inset-right)) .5rem max(1.2rem, env(safe-area-inset-left)); background: var(--header); color: var(--header-ink); }
 .topbar .brand { display: flex; align-items: center; gap: .8rem; font-weight: 600; text-decoration: none; }
 .topbar .logo { height: 48px; width: auto; color: #f9b000; } .topbar .muted { color: #ffffffcc; }
 .topbar .btn { background: transparent; color: var(--header-ink); border-color: #ffffff66; } .topbar .btn:hover { background: #ffffff22; }
-.page { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+.page { max-width: 1100px; margin: 0 auto; padding: 1.5rem max(1.2rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1.2rem, env(safe-area-inset-left)); }
 .toolbar { display: flex; gap: .8rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
 
 /* Boutons et champs */
@@ -122,13 +124,13 @@ input:focus, select:focus { border-color: var(--accent); }
 .day:hover .day-add, .day-add:focus-visible { opacity: 1; } .day-add:hover { background: var(--accent-soft); color: var(--accent); }
 .chips-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-width: 0; }
 .chips-list li { min-width: 0; }
-.chip { display: flex; max-width: 100%; min-width: 0; gap: .3rem; padding: 1px 6px; border-radius: 4px; font-size: .78rem; text-decoration: none; background: var(--chip); color: var(--chip-ink); overflow: hidden; white-space: nowrap; }
+.chip { display: flex; align-items: center; max-width: 100%; min-width: 0; gap: .35rem; padding: 2px 6px 2px 2px; border-radius: 4px; font-size: .78rem; text-decoration: none; background: var(--chip); color: var(--chip-ink); overflow: hidden; white-space: nowrap; }
 .chip.allday { background: var(--accent); color: #fff; } .chip.override { font-style: italic; box-shadow: inset 0 0 0 1px var(--brand); }
 .chip:hover { filter: brightness(.95); } .chip-time { font-weight: 600; flex: none; } .chip-title { overflow: hidden; text-overflow: ellipsis; }
 .more { text-align: left; font-size: .78rem; }
 
 /* Connexion (même composition que le Manager : message à gauche, poule et typo du Poulailler sur fond ambre à droite) */
-.login-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+.login-page { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
 .login-main { display: flex; flex-direction: column; padding: 1.5rem 2rem; }
 .login-main .logo { height: 64px; width: auto; color: #fff; align-self: flex-start; }
 .login-body { margin: auto 0; max-width: 32rem; display: grid; gap: 1.2rem; }
@@ -139,3 +141,69 @@ input:focus, select:focus { border-color: var(--accent); }
 .login-art { position: relative; display: grid; place-items: center; background: var(--brand); }
 .login-art img { width: min(320px, 60%); height: auto; }
 @media (max-width: 860px) { .login-page { grid-template-columns: 1fr; } .login-art { min-height: 220px; order: -1; } }
+
+.chip-thumb { width: 22px; height: 22px; flex: none; border-radius: 3px; object-fit: cover; background: #fff; border: 1px solid #00000033; box-shadow: 0 0 0 1px #ffffff99; }
+.chip-thumb.empty { background: #ffffff66; }
+.chip.allday .chip-thumb { border-color: #ffffffcc; }
+
+/* Calendrier mobile : jours cliquables + agenda du jour */
+.agenda { margin-top: 1.2rem; display: grid; gap: .7rem; }
+.agenda-head { display: flex; justify-content: space-between; align-items: center; gap: .8rem; }
+.agenda-head h2 { margin: 0; text-transform: capitalize; font-size: 1.05rem; }
+.day-dots { display: flex; gap: 2px; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 14px; }
+.day-dots b { font-size: .65rem; color: var(--muted); }
+.dot { width: 14px; height: 14px; border-radius: 3px; background: var(--chip) center/cover; border: 1px solid #00000033; display: inline-block; }
+.dot.allday { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+button.day { font: inherit; color: inherit; text-align: center; background: var(--card); cursor: pointer; align-items: center; padding: .3rem .1rem; min-height: 58px; gap: .25rem; border-top: 0; border-left: 0; }
+button.day.other { background: var(--subtle); color: var(--muted); }
+button.day.selected { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-soft); }
+@media (prefers-color-scheme: dark) { button.day.selected { background: #1e1b4b; } }
+button.day:nth-child(7n + 14) { border-right: 0; }
+
+/* Tablettes et téléphones */
+@media (max-width: 860px) { .col-side { position: static; } }
+@media (max-width: 700px) {
+  h1 { font-size: 1.3rem; line-height: 1.7rem; }
+  .topbar { gap: .6rem; } .topbar .logo { height: 40px; } .topbar .muted { display: none; }
+  .page { padding-top: 1rem; }
+  .toolbar { gap: .6rem; }
+  .toolbar > h1 { flex: 1 1 auto; min-width: 0; }
+  .search { margin-left: 0; width: 100%; min-width: 0; }
+  .tabs { gap: .8rem; overflow-x: auto; max-width: 100%; }
+  .view-switch { width: 100%; justify-content: space-between; gap: .6rem; }
+  .month-nav { width: 100%; justify-content: space-between; } .month-title { min-width: 0; flex: 1; }
+  .month-scroll { overflow: visible; } .month { min-width: 0; }
+  .weekday { padding: .3rem 0; font-size: .72rem; }
+  .card { padding: .6rem; gap: .7rem; } .thumb { width: 84px; height: 64px; }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .dates label input { width: 100%; min-width: 0; }
+  .thumbs li { width: calc(50% - .3rem); height: auto; aspect-ratio: 4 / 3; }
+  .drag-hint { display: none; }
+  .rt-bar { flex-wrap: wrap; }
+  .richtext .tiptap { font-size: 16px; min-height: 180px; }
+  form.inline { flex-wrap: wrap; } form.inline input { min-width: 0; flex: 1 1 100%; }
+  .field label.inline, .recurrence label.inline { width: 100%; }
+  /* Actions de l'éditeur : barre fixe en bas de l'écran, au pouce */
+  .editor { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .editor-head { align-items: center; }
+  .actions-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: .6rem; padding: .6rem max(1rem, env(safe-area-inset-right)) calc(.6rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 12px #0000001a; }
+  .actions-bar .btn { flex: 1; justify-content: center; } .actions-bar .btn.primary { flex: 2; } .actions-bar .secondary-action { display: none; }
+  /* Fenêtres : feuille qui monte du bas */
+  .overlay { align-items: end; padding: 0; }
+  .dialog { width: 100%; border-radius: 16px 16px 0 0; padding: 1.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); }
+  .actions .btn { flex: 1; justify-content: center; }
+  .login-page { grid-template-columns: 1fr; } .login-main { padding: 1.2rem 1.2rem 2rem; } .login-body h1 { font-size: 2rem; } .login-body { margin: 1.5rem 0; }
+}
+@media (max-width: 480px) { .dates { grid-template-columns: 1fr; } }
+@media (min-width: 701px) { .actions-bar { display: flex; gap: .6rem; align-items: center; } }
+
+/* Écrans tactiles (iOS / Android) : cibles de 44 px, champs à 16 px (sinon iOS zoome), survols remplacés */
+@media (pointer: coarse) {
+  .btn, .tabs a, .tabs button, .chips button, .rt-bar button, select, input:not([type=checkbox]):not([type=radio]):not([type=file]) { min-height: 44px; }
+  input, select, textarea { font-size: 16px; }
+  input[type=checkbox], input[type=radio] { width: 22px; height: 22px; }
+  .tabs a, .tabs button { display: inline-flex; align-items: center; }
+  .day-add { opacity: 1; width: 2rem; height: 2rem; }
+  .thumb-actions button { min-width: 44px; min-height: 36px; }
+  .chip { min-height: 28px; }
+  .radio { min-height: 48px; }
+}
