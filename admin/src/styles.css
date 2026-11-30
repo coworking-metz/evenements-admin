@@ -207,3 +207,4 @@ button.day:nth-child(7n + 14) { border-right: 0; }
   .chip { min-height: 28px; }
   .radio { min-height: 48px; }
 }
+.badge.modified { background: var(--chip); color: var(--chip-ink); font-style: italic; }

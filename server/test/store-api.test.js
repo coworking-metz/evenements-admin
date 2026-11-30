@@ -69,6 +69,22 @@ test('API : série coupée, la nouvelle ressource et le lien SIBLING sont écrit
   await app.close()
 })
 
+test('liste : la prochaine date affiche l’occurrence modifiée, pas la série', async () => {
+  const app = await buildApp({ store: createFileStore(await mkdtemp(join(tmpdir(), 'ev-'))), media: { kind: 'x' } })
+  const { uid } = (await app.inject({ method: 'POST', url: '/api/events', headers: auth, payload: { ...payload, start: '2030-01-03T09:00:00', end: '2030-01-03T10:00:00', images: ['https://example.org/serie.jpg'], recurrence: { freq: 'WEEKLY', interval: 1, byDay: ['TH'] } } })).json()
+  const before = (await app.inject({ url: '/api/events', headers: auth })).json()[0]
+  assert.equal(before.title, 'Atelier')
+  assert.equal(before.nextIsOverride, false)
+  await app.inject({ method: 'PUT', url: `/api/events/${uid}?scope=this&occurrence=${encodeURIComponent(before.nextStart)}`, headers: auth, payload: { ...payload, title: 'Atelier offert', location: 'Ailleurs', start: before.nextStart, end: before.nextEnd, images: ['https://example.org/exception.jpg'] } })
+  const after = (await app.inject({ url: '/api/events', headers: auth })).json()[0]
+  assert.equal(after.title, 'Atelier offert')
+  assert.equal(after.location, 'Ailleurs')
+  assert.equal(after.image, 'https://example.org/exception.jpg')
+  assert.equal(after.nextIsOverride, true)
+  assert.equal(after.nextStart, before.nextStart)
+  await app.close()
+})
+
 test('visuels Nextcloud : redimensionné, envoyé, partagé, URL finissant par .jpg', async () => {
   const media = createNextcloudMedia({ baseUrl: nc.url, user: 'admin', password: 'secret', folder: 'Drive/Communication/Visuels' })
   const big = await sharp({ create: { width: 3200, height: 2000, channels: 3, background: '#cc8800' } }).png().toBuffer()

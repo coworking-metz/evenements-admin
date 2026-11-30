@@ -19,7 +19,15 @@ export const createService = (store) => {
     async list() {
       return (await resources()).map((r) => {
         const e = toApi(r.ics, { etag: r.etag })
-        return { uid: e.uid, title: e.title, location: e.location, allDay: e.allDay, start: e.start, end: e.end, image: e.images[0] ?? null, recurrence: e.recurrence && { freq: e.recurrence.freq, interval: e.recurrence.interval, byDay: e.recurrence.byDay, bySetPos: e.recurrence.bySetPos, until: e.recurrence.until }, nextStart: e.nextStart, nextEnd: e.upcoming[0]?.end ?? null, lastStart: e.lastStart }
+        // La liste montre la PROCHAINE date : si cette occurrence a été modifiée individuellement (exception), c'est elle qui s'affiche.
+        const next = e.nextStart && e.recurrence ? toApi(r.ics, { etag: r.etag, occurrence: e.nextStart }) : null
+        const shown = next?.isOverride ? next : e
+        return {
+          uid: e.uid, title: shown.title, location: shown.location, allDay: shown.allDay, start: e.start, end: e.end, image: shown.images[0] ?? null,
+          recurrence: e.recurrence && { freq: e.recurrence.freq, interval: e.recurrence.interval, byDay: e.recurrence.byDay, bySetPos: e.recurrence.bySetPos, until: e.recurrence.until },
+          nextStart: next?.isOverride ? next.start : e.nextStart, nextEnd: next?.isOverride ? next.end : e.upcoming[0]?.end ?? null,
+          nextIsOverride: !!next?.isOverride, lastStart: e.lastStart,
+        }
       })
     },
     async occurrences(range) {

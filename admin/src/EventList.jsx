@@ -55,6 +55,7 @@ export default function EventList({ info }) {
                   <strong>{e.title}</strong>
                   <span>{formatWhen(when)}</span>
                   {e.recurrence && <span className="badge">↻ {describeRecurrence(e.recurrence)}</span>}
+                  {e.nextIsOverride && <span className="badge modified">Prochaine date modifiée</span>}
                   {e.location && <span className="muted">📍 {e.location}</span>}
                 </span>
               </a>
