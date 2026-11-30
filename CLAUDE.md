@@ -39,7 +39,14 @@ Tout passe par des variables CSS dans `styles.css` (thème sombre via `prefers-c
 `index.js` démarre toujours le serveur (pas de test `process.argv[1]` : sous pm2 il vaut le wrapper de pm2, l'app ne démarrait pas) ; `app.js` exporte `buildApp` pour les tests.
 `ical.js` sort déjà des fins de ligne CRLF : ne pas y ajouter de `\r` (le seed le faisait → `\r\r\n` → ressource illisible).
 
+## Production (déployée le 30/11/2026)
+- **URL :** https://calendrier.coworking-metz.fr (DNS Cloudflare proxifié, certificat Let's Encrypt via `certbot --apache`).
+- **Serveur :** `coworking@wordpress.coworking-metz.fr`, dépôt cloné dans `~/calendrier`, Node 22 dans `~/.local/node22`, process pm2 `evenements-admin` sur `127.0.0.1:3012` (jamais exposé), vhost `/etc/apache2/sites-available/calendrier.coworking-metz.fr(-le-ssl).conf` (reverse proxy).
+- **Mise à jour :** `ssh coworking@wordpress.coworking-metz.fr 'cd ~/calendrier && ./scripts/deploy.sh'` (pull, `npm ci`, build, pm2, vérification de santé).
+- **`.env` de prod** (`~/calendrier/.env`, chmod 600, non versionné) : SSO sur `https://www.coworking-metz.fr` avec un client OAuth **public dédié** « Calendrier (admin, client public PKCE) » (post `wo_client` 38555 dans le WordPress de prod, redirect_uri `https://calendrier.coworking-metz.fr/api/auth/callback`), Nextcloud en écriture sur le vrai calendrier. `DATA_DIR=/home/coworking/data/calendrier` (inutilisé avec Nextcloud).
+- **Réalisé :** l'accès est réservé aux administrateurs WordPress ; sans session, l'API renvoie 401.
+
 ## À faire / à valider
-1. Création d'un client OAuth **public** dédié en production (redirect_uri = `<PUBLIC_URL>/api/auth/callback`) ; en développement on réutilise le client des écrans e-ink (port 32120).
+1. Tester la connexion SSO complète avec un compte admin WordPress de prod, puis créer un évènement de test et le retirer.
 2. Vérifier sur l'appli mobile le rendu d'un évènement créé ici (visuels `publicpreview`, Markdown).
-3. Déploiement (pm2 + reverse proxy HTTPS), puis sauvegarde du calendrier.
+3. Sauvegarde du calendrier (export `.ics` planifié) ; envisager un mot de passe d'application Nextcloud dédié à la prod (aujourd'hui le même qu'en développement).

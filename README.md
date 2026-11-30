@@ -60,6 +60,8 @@ Récurrences, exceptions (`RECURRENCE-ID`) et séries liées (`RELATED-TO;RELTYP
 
 ## Déploiement
 
+En production : https://calendrier.coworking-metz.fr.
+
 `pm2` (`ecosystem.config.cjs`, un seul process) derrière un reverse proxy HTTPS ; l'app écoute sur `127.0.0.1:<EVENTS_PORT>`.
 Mise à jour : `./scripts/deploy.sh` sur le serveur. L'URL publique (`PUBLIC_URL`, en https) doit être enregistrée comme URL de redirection du client SSO.
 
