@@ -9,7 +9,7 @@ via `tickets-backend` (`GET /api/calendar/events`, `lib/services/calendar.js`). 
 
 ## Code
 ```
-server/src/  index.js (routes, buildApp) · auth.js (SSO, copié de eink) · service.js (logique au-dessus d'un store)
+server/src/  index.js (démarrage) · app.js (routes, buildApp) · auth.js (SSO, copié de eink) · service.js (logique au-dessus d'un store)
              events.js (ICS : lecture/écriture, séries) · eventFormat.js (description) · recurrence via events.js
              store-caldav.js / store-files.js (même interface list/put/delete) · media.js (visuels) · tz.js
 admin/src/   App (auth + routes par hash : /, /calendar?month=, /new?date=, /event/:uid?occurrence=) · EventList · CalendarView (mois, `GET /api/occurrences`) · EventEditor · RichText (Tiptap→Markdown) · ImagesField · RecurrenceField · dates.js
@@ -35,7 +35,8 @@ Tout passe par des variables CSS dans `styles.css` (thème sombre via `prefers-c
 - Une ressource illisible est ignorée **avec un message d'erreur dans les logs** (ne jamais la masquer en silence).
 - Les tests ne touchent jamais le vrai Nextcloud : faux serveur CalDAV/WebDAV/OCS dans `server/test/harness.js`.
 
-## Piège connu
+## Pièges connus
+`index.js` démarre toujours le serveur (pas de test `process.argv[1]` : sous pm2 il vaut le wrapper de pm2, l'app ne démarrait pas) ; `app.js` exporte `buildApp` pour les tests.
 `ical.js` sort déjà des fins de ligne CRLF : ne pas y ajouter de `\r` (le seed le faisait → `\r\r\n` → ressource illisible).
 
 ## À faire / à valider

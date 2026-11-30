@@ -8,7 +8,7 @@ import { startFakeNextcloud } from './harness.js'
 
 process.env.NODE_ENV = 'test'
 process.env.ADMIN_PASSWORD = 'pw'
-const { buildApp } = await import('../src/index.js')
+const { buildApp } = await import('../src/app.js')
 const { createCaldavStore } = await import('../src/store-caldav.js')
 const { createNextcloudMedia } = await import('../src/media.js')
 const { createFileStore } = await import('../src/store-files.js')
