@@ -1,0 +1,377 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//SabreDAV//SabreDAV//EN
+X-WR-CALNAME:Évènements (admin)
+X-APPLE-CALENDAR-COLOR:#B8BE68
+REFRESH-INTERVAL;VALUE=DURATION:PT4H
+X-PUBLISHED-TTL:PT4H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZNAME:CEST
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZNAME:CET
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+CREATED:20260710T140429Z
+DTSTAMP:20260710T140429Z
+LAST-MODIFIED:20260710T140429Z
+SEQUENCE:0
+UID:0f67dcc7-64cb-43b7-95aa-d32a5e3b3ce2
+DTSTART;TZID=Europe/Paris:20260907T130000
+DTEND;TZID=Europe/Paris:20260907T133000
+STATUS:CONFIRMED
+SUMMARY:Entretien de la machine à café
+DESCRIPTION:https://images.unsplash.com/photo-1651925036036-2f8d305af7c7?q=
+ 80&w=600?ext=.png\n\nPour maintenir la machine à café dans le meilleur 
+ état possible\, il est nécessaire de **changer le filtre à eau** régul
+ ièrement.\n\n[Commander le filtre à eau](https://www.donkos.be/fr/produi
+ ts-d-entretiens/280-technicup-waterfilter.html)
+RRULE:FREQ=MONTHLY;INTERVAL=6;BYDAY=MO;BYSETPOS=1
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:2bc2b07b-ea74-4b4f-afd6-23ad66c69171
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20261120T110721Z
+DTSTAMP:20261120T111453Z
+LAST-MODIFIED:20261120T111453Z
+SEQUENCE:6
+UID:5d3d4725-a0fe-4f3f-8b90-f0e7c79c5687
+DTSTART;TZID=Europe/Paris:20261129T100000
+DTEND;TZID=Europe/Paris:20261129T170000
+STATUS:CONFIRMED
+DESCRIPTION:https://images.coworking-metz.fr/supabase/medias/medias/noel.jp
+ g\n\nLe coworking vous invite à une journée spéciale Noël le **dimanch
+ e 29 novembre**. Nous vous invitons à venir avec vos +1 et/ou vos enfants
+  pour passer un beau moment ensemble.\n\nAu programme :\n- On décore le c
+ oworking aux couleurs de Noël. Bibelots\, guirlandes\, sapin\, on y va à
+  fond \;\n- On range\, on nettoie\, on fait du tri\, on répare des trucs 
+ \;\n- **Buffet de Noël le midi offert par le coworking !**\n\nEt au choix
+  dans l'après midi :\n - Projection d'un film de Noël pour les petits et
+  les grands \;\n- Jeux de sociétés en cantina !\n\nhttps://evenements.co
+ working-metz.fr/magie-de-nol-au-coworking/36
+SUMMARY:Journée de Noël du coworking
+LOCATION:au pays magique du père Noël
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260710T140449Z
+DTSTAMP:20260815T075426Z
+LAST-MODIFIED:20260815T075426Z
+SEQUENCE:1
+UID:27d1dcfa-c7d6-46db-a355-cc91c36fa1f0
+DTSTART;TZID=Europe/Paris:20260806T090000
+DTEND;TZID=Europe/Paris:20260806T100000
+STATUS:CONFIRMED
+DESCRIPTION:https://images.unsplash.com/photo-1575853121743-60c24f0a7502?q=
+ 80&w=640&ext=.png\n\n**Le premier jeudi de chaque mois**\, le coworking vo
+ us propose de partager un petit-déjeuner.\n\nAvant de commencer la journ
+ ée\, on prend le temps d'un bon café et d'une bonne viennoiserie.
+SUMMARY:Petit déjeuner 🥞
+LOCATION:La Racine ou la terrasse selon la météo
+RRULE:FREQ=MONTHLY;BYDAY=TH;BYSETPOS=1;UNTIL=20260903T065959Z
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:d642c3b5-b5ae-4e82-84f5-341e94f6a69a
+RELATED-TO;RELTYPE=SIBLING:88eefef9-adc5-4d2c-9600-37349553b9a7
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260712T115222Z
+DTSTAMP:20260712T120019Z
+LAST-MODIFIED:20260712T120019Z
+SEQUENCE:8
+UID:0da36b06-f15f-417a-9d25-7b00242690ad
+DTSTART;TZID=Europe/Paris:20260714T200000
+DTEND;TZID=Europe/Paris:20260714T230000
+STATUS:CONFIRMED
+SUMMARY:Demi-finale France Espagne ⚽️
+DESCRIPTION:https://cloud.coworking-metz.fr/apps/files_sharing/publicprevie
+ w/EXAMPLETOKEN000?file=/&fileId=56270&x=2560&y=1440&a=true&etag=0000000000
+ 0000000000000000000000&ext=.jpg\n\nPour les fans de foot\, ou ceux et cell
+ es qui veulent simplement boire un coup entre résidents\, nous vous invit
+ ons à venir voir **le match France Espagne** (demi-finale du mondial 2026
+ ) sur la terrasse de Bliiida ce mardi soir\, dès 20h.\nPlusieurs écrans 
+ seront mis en place\, **des boissons seront à dispo** (tireuse à bière 
+ & softs) + Gâteaux apéro/chips.\nParticipation aux frais : 3€ à payer
+  sur place. Pas besoin de réserver ! Vous pouvez inviter vos proches (ami
+ s\, famille).\n\nSi vous voulez manger\, apportez ce que vous voulez mais 
+ attention : pas de barbecue possible (interdit par l'admin pendant l'alert
+ e canicule)
+LOCATION:La terrasse de Bliiida
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260605T085258Z
+DTSTAMP:20260605T085917Z
+LAST-MODIFIED:20260605T085917Z
+SEQUENCE:9
+UID:e0291105-8946-482f-aa50-38e8164cbf3f
+DTSTART;TZID=Europe/Paris:20260618T120000
+DTEND;TZID=Europe/Paris:20260618T140000
+STATUS:CONFIRMED
+SUMMARY:BBQ du coworking
+DESCRIPTION:https://www.coworking-metz.fr/wp-content/uploads/2026/06/signal
+ -2025-06-19-144730_002.jpeg\n\nhttps://www.coworking-metz.fr/wp-content/up
+ loads/2026/06/signal-2026-06-05-103122_002.jpeg\n\n🔥 Le BBQ du Poulaill
+ er revient !\n📅 Jeudi 18 juin à midi\n📍 Terrasse Bliiida (côté Ra
+ cine)\n\nAu menu : grillades (**viande & végé**)\, salades\, desserts\, 
+ bières locales\n🎟 7€ sur place\, par carte bancaire ou espèces\n
+ 😎 Viens les mains dans les poches\, on s’occupe de tout !
+LOCATION:La terrasse bien évidemment
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260710T140336Z
+DTSTAMP:20260815T074509Z
+LAST-MODIFIED:20260815T074509Z
+SEQUENCE:1
+UID:db967801-34c5-4401-957f-5e7db62914fa
+DTSTART;TZID=Europe/Paris:20260721T133000
+DTEND;TZID=Europe/Paris:20260721T134500
+STATUS:CONFIRMED
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU;UNTIL=20260901T112959Z
+DESCRIPTION:https://images.pexels.com/photos/10567271/pexels-photo-10567271
+ .jpeg?w=640&ext=.jpg\n\nhttps://images.pexels.com/photos/9462092/pexels-ph
+ oto-9462092.jpeg?w=640&ext=.jpg\n\nhttps://images.unsplash.com/photo-16279
+ 05646269-7f034dcc5738?q=80&w=640&ext=.png\n\nRendez-vous le **mardi toutes
+  les deux semaines** pour notre session de nettoyage express !\nEn quelque
+ s minutes\, nous unissons nos efforts pour maintenir notre open space prop
+ re et accueillant.\n\nChaque aide est la bienvenue pour contribuer à cons
+ erver un environnement de travail agréable pour tous 🌟
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+SUMMARY:Nettoyage collectif 🧹
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:6efd74f7-4ac4-42a8-933c-b90f868aeb2d
+RELATED-TO;RELTYPE=SIBLING:8596bb38-ad30-426f-862e-63e01518bfda
+RELATED-TO;RELTYPE=SIBLING:d74b5592-ac9d-4c5d-a8b8-4680dfa4eb4e
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260815T071108Z
+DTSTAMP:20260815T074459Z
+LAST-MODIFIED:20260815T074459Z
+SEQUENCE:5
+UID:db967801-34c5-4401-957f-5e7db62914fa
+DTSTART;TZID=Europe/Paris:20260818T133000
+DTEND;TZID=Europe/Paris:20260818T134500
+STATUS:CONFIRMED
+DESCRIPTION:https://images.pexels.com/photos/10567271/pexels-photo-10567271
+ .jpeg?w=640&ext=.jpg\n\nhttps://images.pexels.com/photos/9462092/pexels-ph
+ oto-9462092.jpeg?w=640&ext=.jpg\n\nhttps://images.unsplash.com/photo-16279
+ 05646269-7f034dcc5738?q=80&w=640&ext=.png\n\nRendez-vous le **mardi toutes
+  les deux semaines** pour notre session de nettoyage express !\nEn quelque
+ s minutes\, nous unissons nos efforts pour maintenir notre open space prop
+ re et accueillant.\n\nChaque aide est la bienvenue pour contribuer à cons
+ erver un environnement de travail agréable pour tous 🌟
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+SUMMARY:Nettoyage collectif 🧹
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:6efd74f7-4ac4-42a8-933c-b90f868aeb2d
+RELATED-TO;RELTYPE=SIBLING:8596bb38-ad30-426f-862e-63e01518bfda
+RECURRENCE-ID;TZID=Europe/Paris:20260818T133000
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260815T074509Z
+DTSTAMP:20260815T074509Z
+LAST-MODIFIED:20260815T074509Z
+SEQUENCE:0
+UID:d74b5592-ac9d-4c5d-a8b8-4680dfa4eb4e
+DTSTART;TZID=Europe/Paris:20260901T133000
+DTEND;TZID=Europe/Paris:20260901T134500
+STATUS:CONFIRMED
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU
+DESCRIPTION:https://images.pexels.com/photos/10567271/pexels-photo-10567271
+ .jpeg?w=640&ext=.jpg\n\nhttps://images.pexels.com/photos/9462092/pexels-ph
+ oto-9462092.jpeg?w=640&ext=.jpg\n\nhttps://images.unsplash.com/photo-16279
+ 05646269-7f034dcc5738?q=80&w=640&ext=.png\n\nRendez-vous le **mardi toutes
+  les deux semaines** pour notre session de nettoyage express !\nEn quelque
+ s minutes\, nous unissons nos efforts pour maintenir notre open space prop
+ re et accueillant.\n\nChaque aide est la bienvenue pour contribuer à cons
+ erver un environnement de travail agréable pour tous 🌟\n\n<!-- { "shuf
+ flePicturesOrder": true } --> 
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+SUMMARY:Nettoyage collectif 🧹
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:6efd74f7-4ac4-42a8-933c-b90f868aeb2d
+RELATED-TO;RELTYPE=SIBLING:8596bb38-ad30-426f-862e-63e01518bfda
+RELATED-TO;RELTYPE=SIBLING:db967801-34c5-4401-957f-5e7db62914fa
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260815T075426Z
+DTSTAMP:20260815T075847Z
+LAST-MODIFIED:20260815T075847Z
+SEQUENCE:3
+UID:88eefef9-adc5-4d2c-9600-37349553b9a7
+DTSTART;TZID=Europe/Paris:20260903T090000
+DTEND;TZID=Europe/Paris:20260903T100000
+STATUS:CONFIRMED
+DESCRIPTION:https://images.unsplash.com/photo-1490457843367-34b21b6ccd85?q=
+ 80&w=640&ext=.png\n\nhttps://images.unsplash.com/photo-1575853121743-60c24
+ f0a7502?q=80&w=640&ext=.png\n\nhttps://images.unsplash.com/photo-161782853
+ 2964-62013f08578c?q=80&w=640&ext=.png\n\nhttps://images.unsplash.com/photo
+ -1710533820700-dd6f6623cc97?q=80&w=640&ext=.png\n\nhttps://images.unsplash
+ .com/photo-1579867208981-5faba2521ae8?q=80&w=640&ext=.png\n\n\n\n**Le prem
+ ier jeudi de chaque mois**\, le coworking vous propose de partager un peti
+ t-déjeuner.\n\nAvant de commencer la journée\, on prend le temps d'un bo
+ n café et d'une bonne viennoiserie.\n\n_(Photos non contractuelles\, sugg
+ estion de présentation\, dans la limite des stocks disponibles.)_\n\n<!--
+  { "shufflePicturesOrder": true } --> 
+SUMMARY:Petit déjeuner 🥞
+LOCATION:La Racine ou la terrasse selon la météo
+RRULE:FREQ=MONTHLY;BYDAY=TH;BYSETPOS=1
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:d642c3b5-b5ae-4e82-84f5-341e94f6a69a
+RELATED-TO;RELTYPE=SIBLING:27d1dcfa-c7d6-46db-a355-cc91c36fa1f0
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260507T114328Z
+DTSTAMP:20260507T114430Z
+LAST-MODIFIED:20260507T114430Z
+SEQUENCE:3
+UID:1fb69683-5c6a-4e1c-b1f7-015857a72d4a
+DTSTART;TZID=Europe/Paris:20260530T090000
+DTEND;TZID=Europe/Paris:20260530T170000
+STATUS:CONFIRMED
+SUMMARY:Ménage de printemps
+LOCATION:Bliiida
+DESCRIPTION:Vous êtes invité-e-s à participer au grand ménage de printe
+ mps qui aura lieu le samedi 30 mai\, toute la journée. Au programme : mé
+ nage\, rangement et bricolage. \n\nLe repas à la mi-journée sera offert 
+ par l’association. Que vous veniez pour une heure ou pour la journée\, 
+ votre aide sera précieuse !\n\nhttps://evenements.coworking-metz.fr/tmp/9
+ 54f499d898750b78add75b87a482df928fc931b.jpg
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260520T122343Z
+DTSTAMP:20260520T122917Z
+LAST-MODIFIED:20260520T122917Z
+SEQUENCE:4
+UID:83769707-1d94-4048-845f-b0f8ad2ab1aa
+DTSTART;TZID=Europe/Paris:20260605T180000
+DTEND;TZID=Europe/Paris:20260605T200000
+STATUS:CONFIRMED
+SUMMARY:Apéro aux Frigos
+DESCRIPTION:Au programme :\n\n~ 18:00 ~\n\nDépart pour un verre aux Frigos
+  entre coworkeurs/euses\n\n~ 18:30 ~\n\nRdv aux Frigos  !!!\n\nhttps://met
+ z.fr/agenda/images/40845.jpg
+LOCATION:Les Frigos\, Rue du Général Ferrié\, 57000 Metz
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260310T172515Z
+DTSTAMP:20260710T140449Z
+LAST-MODIFIED:20260710T140449Z
+SEQUENCE:4
+UID:d642c3b5-b5ae-4e82-84f5-341e94f6a69a
+DTSTART;TZID=Europe/Paris:20260402T090000
+DTEND;TZID=Europe/Paris:20260402T100000
+STATUS:CONFIRMED
+DESCRIPTION:https://images.unsplash.com/photo-1575853121743-60c24f0a7502?q=
+ 80&w=640&ext=.png\n\nLe premier jeudi de chaque mois\, le coworking vous p
+ ropose de partager un petit-déjeuner.\n\nAvant de commencer la journée\,
+  on prend le temps d'un bon café et d'une bonne viennoiserie.
+SUMMARY:Petit déjeuner 🥞
+LOCATION:La Racine ou la terrasse selon la météo
+RRULE:FREQ=MONTHLY;BYDAY=TH;BYSETPOS=1;UNTIL=20260806T065959Z
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:27d1dcfa-c7d6-46db-a355-cc91c36fa1f0
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260310T172649Z
+DTSTAMP:20260710T140429Z
+LAST-MODIFIED:20260710T140429Z
+SEQUENCE:4
+UID:2bc2b07b-ea74-4b4f-afd6-23ad66c69171
+DTSTART;TZID=Europe/Paris:20260302T130000
+DTEND;TZID=Europe/Paris:20260302T133000
+STATUS:CONFIRMED
+SUMMARY:Entretien de la machine à café
+DESCRIPTION:https://images.unsplash.com/photo-1651925036036-2f8d305af7c7?q=
+ 80&w=600?ext=.png\n\nPour maintenir la machine à café dans le meilleur 
+ état possible\, il est nécessaire de changer le filtre à eau régulièr
+ ement.\n\n[Commander le filtre à eau](https://www.donkos.be/fr/produits-d
+ -entretiens/280-technicup-waterfilter.html)
+RRULE:FREQ=MONTHLY;INTERVAL=6;BYDAY=MO;BYSETPOS=1;UNTIL=20260907T105959Z
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:0f67dcc7-64cb-43b7-95aa-d32a5e3b3ce2
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260310T172941Z
+DTSTAMP:20260310T173011Z
+LAST-MODIFIED:20260310T173011Z
+SEQUENCE:3
+UID:014edab6-4618-4adf-8f0a-2d8fb52d16a1
+DTSTART;TZID=Europe/Paris:20260409T180000
+DTEND;TZID=Europe/Paris:20260409T200000
+STATUS:CONFIRMED
+SUMMARY:Assemblée Générale 2026
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+DESCRIPTION:https://images.unsplash.com/photo-1563279699-4c5dfcab048c?q=80&
+ w=600&ext=.png\n\nhttps://images.unsplash.com/photo-1544535830-9df3f56fff6
+ a?q=80&w=600&ext=.png\n\nParticiper à ce moment fort de la vie de notre a
+ sso\, et si l'aventure du CA vous attire\, si vous vous sentez l'envie de 
+ vous investir davantage dans votre coworking préféré\, n'hésitez pas 
+ à venir nous en parler !\n\nL'ordre du jour est disponible juste ici ⬇
+ ️\n\nhttps://cloud.coworking-metz.fr/s/EXAMPLETOKEN001
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260310T172106Z
+DTSTAMP:20260430T120957Z
+LAST-MODIFIED:20260430T120957Z
+SEQUENCE:4
+UID:6efd74f7-4ac4-42a8-933c-b90f868aeb2d
+DTSTART;TZID=Europe/Paris:20260319T133000
+DTEND;TZID=Europe/Paris:20260319T134500
+STATUS:CONFIRMED
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TH;UNTIL=20260430T112959Z
+DESCRIPTION:https://images.pexels.com/photos/10567271/pexels-photo-10567271
+ .jpeg?w=640&ext=.jpg\n\nhttps://images.pexels.com/photos/9462092/pexels-ph
+ oto-9462092.jpeg?w=640&ext=.jpg\n\nhttps://images.unsplash.com/photo-16279
+ 05646269-7f034dcc5738?q=80&w=640&ext=.png\n\nRendez-vous le mardi toutes l
+ es deux semaines pour notre session de nettoyage express !\nEn quelques mi
+ nutes\, nous unissons nos efforts pour maintenir notre open space propre e
+ t accueillant.\n\nChaque aide est la bienvenue pour contribuer à conserve
+ r un environnement de travail agréable pour tous 🌟
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+SUMMARY:Nettoyage collectif 🧹
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:8596bb38-ad30-426f-862e-63e01518bfda
+END:VEVENT
+BEGIN:VEVENT
+CREATED:20260430T120957Z
+DTSTAMP:20260710T140336Z
+LAST-MODIFIED:20260710T140336Z
+SEQUENCE:1
+UID:8596bb38-ad30-426f-862e-63e01518bfda
+DTSTART;TZID=Europe/Paris:20260428T133000
+DTEND;TZID=Europe/Paris:20260428T134500
+STATUS:CONFIRMED
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU;UNTIL=20260721T112959Z
+DESCRIPTION:https://images.pexels.com/photos/10567271/pexels-photo-10567271
+ .jpeg?w=640&ext=.jpg\n\nhttps://images.pexels.com/photos/9462092/pexels-ph
+ oto-9462092.jpeg?w=640&ext=.jpg\n\nhttps://images.unsplash.com/photo-16279
+ 05646269-7f034dcc5738?q=80&w=640&ext=.png\n\nRendez-vous le mardi toutes l
+ es deux semaines pour notre session de nettoyage express !\nEn quelques mi
+ nutes\, nous unissons nos efforts pour maintenir notre open space propre e
+ t accueillant.\n\nChaque aide est la bienvenue pour contribuer à conserve
+ r un environnement de travail agréable pour tous 🌟
+LOCATION:Le Poulailler - Coworking Metz\, 7 Av. de Blida\, 57000 Metz\, Fra
+ nce
+SUMMARY:Nettoyage collectif 🧹
+TRANSP:TRANSPARENT
+RELATED-TO;RELTYPE=SIBLING:6efd74f7-4ac4-42a8-933c-b90f868aeb2d
+RELATED-TO;RELTYPE=SIBLING:db967801-34c5-4401-957f-5e7db62914fa
+END:VEVENT
+END:VCALENDAR
